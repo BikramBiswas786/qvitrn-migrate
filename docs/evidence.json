@@ -1,0 +1,131 @@
+{
+  "schemaVersion": "qvitrn-migration-shield-bundle-v1",
+  "deterministic": true,
+  "readOnly": true,
+  "status": "pass",
+  "claims": {
+    "networkScope": "cardano-preprod-and-midnight-preview-testnet-only",
+    "proofSystem": "elliptic-curve zk-SNARK",
+    "signatureScheme": "classical Ed25519 + Keccak-256 preimage",
+    "onChainMithrilVerifier": false,
+    "onChainRiscZeroVerifier": false,
+    "compactCompilerLimit": "Compact 0.37.0 has no on-chain Mithril or RISC Zero verifier",
+    "mlDsaOnChain": false,
+    "endToEndPostQuantum": false,
+    "mainnet": false,
+    "auditGateRequiredBeforeMainnet": true
+  },
+  "migration": {
+    "keelDigest": "faaffac2408b90269b4b997cbaefc5e255271aa2a376858d9242cc0c318f260f",
+    "keelDigestMatches": true,
+    "midnightBound": "08a36527c0e57804c42e126e2a9bffddb0379e0058898277e8bf3bd99d400fe4",
+    "recomputedMidnightBoundMatch": true,
+    "intentHash": "3666b1506686d6fa29fb9afdb8fa170ff7fa0c621b60b6ecef26b6ffa4c5d6ba",
+    "recomputedIntentHashMatch": true,
+    "intentPinContract": "a44783bae11db76350aa014b01c69838d4202491d20b91c117ffabed4bf30da8",
+    "intentPinBlock": 621932,
+    "continuityPin": {
+      "contract": "ac46d9329068d45b67796b50d09008302c86ce5455837f1dfb1ea8b3f34351c6",
+      "deployBlock": 622823,
+      "bindBlock": 622900,
+      "bindTx": "00e692d9f779053c0ebb2e0ee20fbc732d39f50ae3890ee73e1d00a7e90fa2bdd7",
+      "cardanoSettlementTx": "d35a603da1c8e888cdc60aac4001fd2070bc1bac20e7b0a6d6fb68f3fdf735cb",
+      "cardanoSettlementBlock": 5543207,
+      "allMatchesVerified": true
+    },
+    "keelAttest": {
+      "sourceRepo": "BikramBiswas786/receipt-escrow",
+      "circuitFile": "midnight/keel_heartbeat.compact",
+      "circuitName": "attestKeel",
+      "contract": "d4f43d2419315eab704dae64872607ef491c5be633915bdf7d525c25854a3fb2",
+      "deployTx": "00cf5311e9af72e483916870b8699631460e8ff01a22b0ccafeaa33b77d3d84cb5",
+      "attestTx": "004476116daddee9864ad9757d5157aab455d1c2e1c838f4ba0e0f7d61fe723cea",
+      "counterInSignedMessage": true,
+      "signatureCheckedInCircuit": true,
+      "compiledProverBytes": 276839935,
+      "compileRunIds": [
+        "50260860223",
+        "50261304069"
+      ]
+    },
+    "exit1": {
+      "contract": "3f2287d297fd78526404362eefdc186b7805797a5b55f13b9e67e80b38f7afbd",
+      "block": 610915,
+      "bindBlock": 611045,
+      "committeeThreshold": 2,
+      "committeeLength": 3,
+      "keelDigest": "faaffac2408b90269b4b997cbaefc5e255271aa2a376858d9242cc0c318f260f"
+    },
+    "mithril": {
+      "aggregator": "https://aggregator.release-preprod.api.mithril.network/aggregator",
+      "recoverTx": "02b499a70d0cf236868052aab0477d49c4038c2f920fe10a698b7b94c64b4919",
+      "blockNumber": 5535995,
+      "slotNumber": 141742220,
+      "cardanoK": 2160,
+      "latestCertificateHash": "768b8948e2e2f758276588571e29e548dd2e604a3f2f5e15d2a61786d01c6cdd",
+      "latestDepth": 12805,
+      "latestDepthMeetsK": true,
+      "latestVerified": true,
+      "priorCertificateHash": "f836491ba3e3da88716df4edc517c8c28fdc2ed733a73e7faf21e7b0519fcdb4",
+      "priorDepth": 12655,
+      "priorDepthMeetsK": true,
+      "priorVerified": true,
+      "genesisKeyMatches": true
+    },
+    "keelDualHash": {
+      "descriptorSha256": "b215cdd583af7f6f2311bfb865b4c7ab45b7a35423e6baac2d19338257dbf81b",
+      "cardanoBlake2b256": "fb5204d65d1e0b197dad687ba8edf911f1d925d21fced8eb04dfcc4bf2bda0cb",
+      "midnightKeccak256": "9f190f7e56009acfa158dc1b696da9472e537e2b8ddf472baea99df375d4d6c5",
+      "continuityAddress": "addr_test1wr93lfcfcmakznaf8vjr43ms5tp44nwhzps3nrdjch97uysfwuul6",
+      "confirmedTx": "5772a318147716b7cd0acb772dfc26656b8328d3ff21b16089a1f085366de38e"
+    }
+  },
+  "manifest": {
+    "algorithm": "sha256",
+    "reportFile": "migration-shield-report.md",
+    "reportSha256": "97f47c1dcf109c733757779b3e7eeb751ae7bbacbf9665560613d35a2fd446e9",
+    "localEvidence": [
+      {
+        "key": "keelFlow",
+        "file": "evidence/keel-qvitrn-flow.json",
+        "sha256": "de2ecf6e134e9a4fe9a64eb16708794a49614177c26a85c9181e6bab9ff0629a"
+      },
+      {
+        "key": "mithrilLatest",
+        "file": "evidence/mithril-light-latest.json",
+        "sha256": "2e0a33f56d149d7ddfb05c235e7d286fd52313b8c914b8ec4341f315a620476a"
+      },
+      {
+        "key": "mithrilPreprod",
+        "file": "evidence/mithril-light-preprod.json",
+        "sha256": "ab77bb6e30af51ba3a38313e8f9c8d7c48e0caa8c73c78cd563952b23072e3ef"
+      },
+      {
+        "key": "exit1",
+        "file": "evidence/exit1-preview.json",
+        "sha256": "439774c84ce424dfb581bb168f50a05e859022bd811d7c72aa645eed742596b2"
+      },
+      {
+        "key": "unified",
+        "file": "evidence/unified-crosschain-receipt.json",
+        "sha256": "f0a91238084ef46fa73251ab11f1f37500acae3655a865d47be54884d6b0da90"
+      },
+      {
+        "key": "threeGaps",
+        "file": "evidence/three-gaps-preview.json",
+        "sha256": "5b81a23fc2c25f33af37b362d26afc736becce11037525fc730e48de7e08ab5d"
+      },
+      {
+        "key": "keelAttestV2",
+        "file": "evidence/keel-attest-v2.json",
+        "sha256": "1107be7532065ce41d0bd7669cfb3f9acd4fbd2dc84d0547a15dc1abb1afbbd5"
+      },
+      {
+        "key": "attestKeelCompiled",
+        "file": "evidence/attest-keel-compiled.json",
+        "sha256": "fd43220a7e65e54a7e1f946a66d2dc3571f8f2ffbf434fdf51323dcfff84c51d"
+      }
+    ]
+  },
+  "manifestSha256": "f7140b851d7525a828787ee0766b79ef0806253d50d9a71512c0b37af580ffaa"
+}

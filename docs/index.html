@@ -1,0 +1,168 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Q-VITRN Migration Shield — Live Read-Only Verifier</title>
+  <style>
+    :root { --bg: #0b1020; --panel: #131b31; --border: #253252; --text: #e6ecf8; --muted: #9aa8c7; --accent: #5eead4; --ok: #4ade80; --warn: #fbbf24; --bad: #f87171; }
+    * { box-sizing: border-box; }
+    body { margin: 0; font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, sans-serif; background: var(--bg); color: var(--text); line-height: 1.5; }
+    main { max-width: 1020px; margin: 0 auto; padding: 2rem 1.25rem 3.5rem; }
+    h1 { font-size: 1.75rem; margin: 0 0 0.5rem; }
+    h2 { font-size: 1.15rem; margin: 1.75rem 0 0.75rem; color: var(--accent); }
+    p, li { color: var(--muted); }
+    code { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 0.86em; color: var(--text); background: #0f172a; padding: 0.12rem 0.35rem; border-radius: 4px; }
+    .badge { display: inline-block; font-size: 0.75rem; font-weight: 600; padding: 0.2rem 0.55rem; border-radius: 999px; border: 1px solid var(--border); background: var(--panel); color: var(--accent); margin-right: 0.4rem; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(270px, 1fr)); gap: 0.9rem; margin-top: 1rem; }
+    .card { background: var(--panel); border: 1px solid var(--border); border-radius: 10px; padding: 1rem; }
+    .card h3 { margin: 0 0 0.4rem; font-size: 0.98rem; color: var(--text); }
+    .mono { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 0.8rem; word-break: break-all; color: var(--text); }
+    .actions { display: flex; flex-wrap: wrap; gap: 0.75rem; margin: 1.25rem 0; }
+    button, a.btn { appearance: none; border: 1px solid var(--accent); background: #102a38; color: var(--text); padding: 0.6rem 1rem; border-radius: 8px; font-weight: 600; font-size: 0.9rem; cursor: pointer; text-decoration: none; }
+    button:hover, a.btn:hover { background: #173c4f; }
+    table { width: 100%; border-collapse: collapse; margin-top: 0.75rem; background: var(--panel); border: 1px solid var(--border); border-radius: 8px; overflow: hidden; }
+    th, td { text-align: left; padding: 0.65rem 0.75rem; border-bottom: 1px solid var(--border); font-size: 0.86rem; }
+    th { color: var(--muted); font-weight: 600; }
+    .ok { color: var(--ok); font-weight: 600; }
+    .warn { color: var(--warn); font-weight: 600; }
+    .bad { color: var(--bad); font-weight: 600; }
+    .limits { background: #181a2b; border: 1px solid #3c365c; border-radius: 10px; padding: 1rem 1.2rem; margin-top: 1rem; }
+    footer { margin-top: 2.5rem; font-size: 0.82rem; color: var(--muted); border-top: 1px solid var(--border); padding-top: 1rem; }
+  </style>
+</head>
+<body>
+  <main>
+    <div>
+      <span class="badge">TESTNET ONLY</span>
+      <span class="badge">READ-ONLY VERIFIER</span>
+      <span class="badge">ZERO DEPENDENCIES</span>
+    </div>
+    <h1>Q-VITRN Migration Shield — Cross-Chain Continuity &amp; Mithril Finality Verifier</h1>
+    <p>Standalone browser verifier for Cardano Preprod ↔ Midnight Preview continuity bindings, Mithril finality depth, <code>attestKeel</code> receipts, and 13-word packed Mode 1 intents. Performs read-only indexer queries only; no wallet connection or chain writes.</p>
+
+    <div class="actions">
+      <button id="runLiveBtn" type="button">Run Live Midnight Preview Indexer Check</button>
+      <button id="downloadBtn" type="button">Download Deterministic JSON Receipt Bundle</button>
+      <a class="btn" href="./evidence.json" target="_blank" rel="noopener">Open Raw evidence.json</a>
+    </div>
+
+    <h2>Verified Cross-Chain Evidence Snapshot</h2>
+    <div class="grid">
+      <div class="card">
+        <h3>Keel Digest &amp; Midnight Bound</h3>
+        <div class="mono">keelDigest: faaffac2408b90269b4b997cbaefc5e255271aa2a376858d9242cc0c318f260f</div>
+        <div class="mono" style="margin-top:0.35rem;">midnightBound: 08a36527c0e57804c42e126e2a9bffddb0379e0058898277e8bf3bd99d400fe4</div>
+        <p style="margin:0.4rem 0 0;">Recomputed match: <span class="ok">true</span></p>
+      </div>
+      <div class="card">
+        <h3>Cardano Preprod Mithril Finality</h3>
+        <div class="mono">settlementTx: d35a603da1c8e888cdc60aac4001fd2070bc1bac20e7b0a6d6fb68f3fdf735cb</div>
+        <p style="margin:0.4rem 0 0;">Block <code>5543207</code> · Depth <span class="ok">12805 &gt;= undefined</span> · Verified: <span class="ok">undefined</span></p>
+      </div>
+      <div class="card">
+        <h3>Keel attestKeel (Midnight Preview)</h3>
+        <div class="mono">contract: d4f43d2419315eab704dae64872607ef491c5be633915bdf7d525c25854a3fb2</div>
+        <div class="mono" style="margin-top:0.35rem;">attestTx: 004476116daddee9864ad9757d5157aab455d1c2e1c838f4ba0e0f7d61fe723cea</div>
+        <p style="margin:0.4rem 0 0;">In-circuit Ed25519 + counter: <span class="ok">undefined</span></p>
+      </div>
+      <div class="card">
+        <h3>13-Word Packed Intent &amp; Bundle SHA-256</h3>
+        <div class="mono">intentHash: 3666b1506686d6fa29fb9afdb8fa170ff7fa0c621b60b6ecef26b6ffa4c5d6ba</div>
+        <div class="mono" style="margin-top:0.35rem;">manifestSha256: f7140b851d7525a828787ee0766b79ef0806253d50d9a71512c0b37af580ffaa</div>
+        <p style="margin:0.4rem 0 0;">Recomputed intent match: <span class="ok">true</span></p>
+      </div>
+    </div>
+
+    <h2>Live Read-Only Midnight Preview Indexer Checks</h2>
+    <p id="liveStatus">Click <strong>Run Live Midnight Preview Indexer Check</strong> to query <code>https://indexer.preview.midnight.network/api/v4/graphql</code> directly from your browser.</p>
+    <table>
+      <thead>
+        <tr><th>Contract</th><th>Address</th><th>Expected Authority</th><th>Observed Live</th><th>State Bytes</th><th>Status</th></tr>
+      </thead>
+      <tbody id="liveRows"></tbody>
+    </table>
+
+    <h2>Honest Technical Limits</h2>
+    <div class="limits">
+      <ul>
+        <li><strong>Testnets only:</strong> Cardano Preprod and Midnight Preview only (<code>mainnet: false</code>).</li>
+        <li><strong>Not a bridge or on-chain light client:</strong> Storing a continuity digest or <code>attestKeel</code> attestation on Midnight does not move ADA on Cardano. Compact 0.37.0 cannot verify a Mithril certificate or external SNARK on-chain.</li>
+        <li><strong>Cryptographic boundary:</strong> Compact proofs are elliptic-curve zk-SNARKs with classical Ed25519 compatibility gates and Keccak-256 preimage commitments. No on-chain ML-DSA (<code>mlDsaOnChain: false</code>) and no end-to-end post-quantum proof.</li>
+        <li><strong>Review &amp; audit status:</strong> Specification draft MIP #462 is open for review (not accepted), and no independent third-party security audit is complete.</li>
+      </ul>
+    </div>
+
+    <footer>
+      Bikram Biswas (<code>BikramBiswas786</code>) · Repository: <a href="https://github.com/BikramBiswas786/qvitrn-migrate" style="color:var(--accent);">BikramBiswas786/qvitrn-migrate</a>
+    </footer>
+  </main>
+
+  <script>
+    const INDEXER = "https://indexer.preview.midnight.network/api/v4/graphql";
+    const CONTRACTS = [{"id":"continuity-pin-preview","profile":"qvitrn-continuity-pin","network":"preview","address":"ac46d9329068d45b67796b50d09008302c86ce5455837f1dfb1ea8b3f34351c6","role":"Indexed Keel continuity bind (Preview)","expectedAuthority":{"threshold":1,"committeeLength":1,"minCounter":0}},{"id":"keel-attest-v2-preview","profile":"keel_heartbeat (attestKeel)","network":"preview","address":"d4f43d2419315eab704dae64872607ef491c5be633915bdf7d525c25854a3fb2","role":"Keel attestKeel in-circuit Ed25519 attestation (Preview)","expectedAuthority":{"threshold":1,"committeeLength":1,"minCounter":0}},{"id":"exit-1-preview","profile":"qvitrn-exit-1","network":"preview","address":"3f2287d297fd78526404362eefdc186b7805797a5b55f13b9e67e80b38f7afbd","role":"Curve-retired exit profile with Keel digest (Preview)","expectedAuthority":{"threshold":2,"committeeLength":3,"minCounter":1}},{"id":"intent-pin-preview","profile":"qvitrn-intent-pin","network":"preview","address":"a44783bae11db76350aa014b01c69838d4202491d20b91c117ffabed4bf30da8","role":"13-word packed intent store (Preview)","expectedAuthority":{"threshold":2,"committeeLength":3,"minCounter":2}},{"id":"mode1-preview","profile":"qvitrn-hybrid-3 (Mode 1)","network":"preview","address":"f125cd8d14d0d13f43e779508ad74a026401c123f09e7493de87a94122a8561c","role":"Frozen compatibility baseline referenced by unified receipt (Preview)","expectedAuthority":{"threshold":1,"committeeLength":1,"minCounter":1}}];
+    const RECEIPT = {"schemaVersion":"qvitrn-migration-shield-bundle-v1","deterministic":true,"readOnly":true,"status":"pass","claims":{"networkScope":"cardano-preprod-and-midnight-preview-testnet-only","proofSystem":"elliptic-curve zk-SNARK","signatureScheme":"classical Ed25519 + Keccak-256 preimage","onChainMithrilVerifier":false,"onChainRiscZeroVerifier":false,"compactCompilerLimit":"Compact 0.37.0 has no on-chain Mithril or RISC Zero verifier","mlDsaOnChain":false,"endToEndPostQuantum":false,"mainnet":false,"auditGateRequiredBeforeMainnet":true},"migration":{"keelDigest":"faaffac2408b90269b4b997cbaefc5e255271aa2a376858d9242cc0c318f260f","keelDigestMatches":true,"midnightBound":"08a36527c0e57804c42e126e2a9bffddb0379e0058898277e8bf3bd99d400fe4","recomputedMidnightBoundMatch":true,"intentHash":"3666b1506686d6fa29fb9afdb8fa170ff7fa0c621b60b6ecef26b6ffa4c5d6ba","recomputedIntentHashMatch":true,"intentPinContract":"a44783bae11db76350aa014b01c69838d4202491d20b91c117ffabed4bf30da8","intentPinBlock":621932,"continuityPin":{"contract":"ac46d9329068d45b67796b50d09008302c86ce5455837f1dfb1ea8b3f34351c6","deployBlock":622823,"bindBlock":622900,"bindTx":"00e692d9f779053c0ebb2e0ee20fbc732d39f50ae3890ee73e1d00a7e90fa2bdd7","cardanoSettlementTx":"d35a603da1c8e888cdc60aac4001fd2070bc1bac20e7b0a6d6fb68f3fdf735cb","cardanoSettlementBlock":5543207,"allMatchesVerified":true},"keelAttest":{"sourceRepo":"BikramBiswas786/receipt-escrow","circuitFile":"midnight/keel_heartbeat.compact","circuitName":"attestKeel","contract":"d4f43d2419315eab704dae64872607ef491c5be633915bdf7d525c25854a3fb2","deployTx":"00cf5311e9af72e483916870b8699631460e8ff01a22b0ccafeaa33b77d3d84cb5","attestTx":"004476116daddee9864ad9757d5157aab455d1c2e1c838f4ba0e0f7d61fe723cea","counterInSignedMessage":true,"signatureCheckedInCircuit":true,"compiledProverBytes":276839935,"compileRunIds":["50260860223","50261304069"]},"exit1":{"contract":"3f2287d297fd78526404362eefdc186b7805797a5b55f13b9e67e80b38f7afbd","block":610915,"bindBlock":611045,"committeeThreshold":2,"committeeLength":3,"keelDigest":"faaffac2408b90269b4b997cbaefc5e255271aa2a376858d9242cc0c318f260f"},"mithril":{"aggregator":"https://aggregator.release-preprod.api.mithril.network/aggregator","recoverTx":"02b499a70d0cf236868052aab0477d49c4038c2f920fe10a698b7b94c64b4919","blockNumber":5535995,"slotNumber":141742220,"cardanoK":2160,"latestCertificateHash":"768b8948e2e2f758276588571e29e548dd2e604a3f2f5e15d2a61786d01c6cdd","latestDepth":12805,"latestDepthMeetsK":true,"latestVerified":true,"priorCertificateHash":"f836491ba3e3da88716df4edc517c8c28fdc2ed733a73e7faf21e7b0519fcdb4","priorDepth":12655,"priorDepthMeetsK":true,"priorVerified":true,"genesisKeyMatches":true},"keelDualHash":{"descriptorSha256":"b215cdd583af7f6f2311bfb865b4c7ab45b7a35423e6baac2d19338257dbf81b","cardanoBlake2b256":"fb5204d65d1e0b197dad687ba8edf911f1d925d21fced8eb04dfcc4bf2bda0cb","midnightKeccak256":"9f190f7e56009acfa158dc1b696da9472e537e2b8ddf472baea99df375d4d6c5","continuityAddress":"addr_test1wr93lfcfcmakznaf8vjr43ms5tp44nwhzps3nrdjch97uysfwuul6","confirmedTx":"5772a318147716b7cd0acb772dfc26656b8328d3ff21b16089a1f085366de38e"}},"manifest":{"algorithm":"sha256","reportFile":"migration-shield-report.md","reportSha256":"97f47c1dcf109c733757779b3e7eeb751ae7bbacbf9665560613d35a2fd446e9","localEvidence":[{"key":"keelFlow","file":"evidence/keel-qvitrn-flow.json","sha256":"de2ecf6e134e9a4fe9a64eb16708794a49614177c26a85c9181e6bab9ff0629a"},{"key":"mithrilLatest","file":"evidence/mithril-light-latest.json","sha256":"2e0a33f56d149d7ddfb05c235e7d286fd52313b8c914b8ec4341f315a620476a"},{"key":"mithrilPreprod","file":"evidence/mithril-light-preprod.json","sha256":"ab77bb6e30af51ba3a38313e8f9c8d7c48e0caa8c73c78cd563952b23072e3ef"},{"key":"exit1","file":"evidence/exit1-preview.json","sha256":"439774c84ce424dfb581bb168f50a05e859022bd811d7c72aa645eed742596b2"},{"key":"unified","file":"evidence/unified-crosschain-receipt.json","sha256":"f0a91238084ef46fa73251ab11f1f37500acae3655a865d47be54884d6b0da90"},{"key":"threeGaps","file":"evidence/three-gaps-preview.json","sha256":"5b81a23fc2c25f33af37b362d26afc736becce11037525fc730e48de7e08ab5d"},{"key":"keelAttestV2","file":"evidence/keel-attest-v2.json","sha256":"1107be7532065ce41d0bd7669cfb3f9acd4fbd2dc84d0547a15dc1abb1afbbd5"},{"key":"attestKeelCompiled","file":"evidence/attest-keel-compiled.json","sha256":"fd43220a7e65e54a7e1f946a66d2dc3571f8f2ffbf434fdf51323dcfff84c51d"}]},"manifestSha256":"f7140b851d7525a828787ee0766b79ef0806253d50d9a71512c0b37af580ffaa"};
+    const QUERY = "query($a: HexEncoded!) { contract(address: $a) { address state maintenanceAuthority { threshold counter committee { kind } } } }";
+
+    const rowsEl = document.getElementById("liveRows");
+    const statusEl = document.getElementById("liveStatus");
+
+    function renderRows(results) {
+      rowsEl.innerHTML = "";
+      for (const item of results) {
+        const tr = document.createElement("tr");
+        const exp = item.expectedAuthority.threshold + "-of-" + item.expectedAuthority.committeeLength + " (c>=" + item.expectedAuthority.minCounter + ")";
+        const obs = item.observed ? (item.observed.threshold + "-of-" + item.observed.committeeLength + " (c=" + item.observed.counter + ")") : (item.error || "pending");
+        const cls = item.status === "pass" ? "ok" : (item.status === "pending" ? "warn" : "bad");
+        tr.innerHTML =
+          "<td><code>" + item.id + "</code></td>" +
+          "<td><code>" + item.address.slice(0, 14) + "…</code></td>" +
+          "<td>" + exp + "</td>" +
+          "<td>" + obs + "</td>" +
+          "<td>" + (item.stateBytes ?? "-") + "</td>" +
+          "<td class='" + cls + "'>" + item.status + "</td>";
+        rowsEl.appendChild(tr);
+      }
+    }
+
+    renderRows(CONTRACTS.map((c) => ({ ...c, status: "pending" })));
+
+    document.getElementById("runLiveBtn").addEventListener("click", async () => {
+      statusEl.textContent = "Querying Midnight Preview indexer (read-only)...";
+      const out = [];
+      for (const c of CONTRACTS) {
+        try {
+          const res = await fetch(INDEXER, {
+            method: "POST",
+            headers: { "content-type": "application/json" },
+            body: JSON.stringify({ query: QUERY, variables: { a: c.address } }),
+          });
+          if (!res.ok) throw new Error("HTTP " + res.status);
+          const body = await res.json();
+          const ct = body.data && body.data.contract;
+          if (!ct || !ct.state) throw new Error("No contract state");
+          const auth = ct.maintenanceAuthority || {};
+          const committeeLength = Array.isArray(auth.committee) ? auth.committee.length : null;
+          const ok = auth.threshold === c.expectedAuthority.threshold && committeeLength === c.expectedAuthority.committeeLength && auth.counter >= c.expectedAuthority.minCounter;
+          out.push({ ...c, observed: { threshold: auth.threshold, committeeLength, counter: auth.counter }, stateBytes: ct.state.length / 2, status: ok ? "pass" : "fail" });
+        } catch (err) {
+          out.push({ ...c, error: String(err.message || err), status: "error" });
+        }
+      }
+      renderRows(out);
+      const passed = out.filter((x) => x.status === "pass").length;
+      statusEl.textContent = "Live check finished: " + passed + "/" + out.length + " Midnight Preview contracts passed.";
+    });
+
+    document.getElementById("downloadBtn").addEventListener("click", () => {
+      const blob = new Blob([JSON.stringify(RECEIPT, null, 2) + "\n"], { type: "application/json" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = "qvitrn-migrate-receipt.json";
+      a.click();
+      URL.revokeObjectURL(url);
+    });
+  </script>
+</body>
+</html>

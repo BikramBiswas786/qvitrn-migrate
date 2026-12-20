@@ -11,6 +11,7 @@
     "verify-migration": "node verify-migration.mjs",
     "verify-live": "node verify-live.mjs",
     "verify-bundle": "node verify-bundle.mjs",
-    "test": "node --test test/migration-shield.test.mjs"
+    "test": "node --test test/*.test.mjs",
+    "build-web": "node build-web.mjs"
   }
 }
